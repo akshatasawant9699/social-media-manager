@@ -17,6 +17,7 @@ import {
   posts,
 } from "@/data/mock-data";
 import { formatNumber } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 import {
   Users,
   TrendingUp,
@@ -25,6 +26,8 @@ import {
   BookMarked,
   Play,
   Hash,
+  Instagram as InstagramIcon,
+  Link,
 } from "lucide-react";
 
 const icons = [
@@ -43,18 +46,41 @@ const igFollowerData = followerGrowth.map((d) => ({
 
 export default function InstagramPage() {
   const igPosts = posts.filter((p) => p.platform === "instagram" && p.status === "published");
+  const isConnected = false;
 
   return (
     <div className="space-y-6">
       <div>
         <div className="flex items-center gap-2">
           <h1 className="text-2xl font-bold sm:text-3xl">Instagram</h1>
-          <Badge variant="instagram">Connected</Badge>
+          <Badge variant={isConnected ? "instagram" : "secondary"}>
+            {isConnected ? "Connected" : "Not Connected"}
+          </Badge>
         </div>
         <p className="mt-1 text-muted-foreground">
           Detailed analytics for your Instagram account
         </p>
       </div>
+
+      {!isConnected && (
+        <Card className="border-instagram/30 bg-instagram/5">
+          <CardContent className="flex flex-col items-center gap-4 p-8 text-center sm:flex-row sm:text-left">
+            <div className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-full bg-instagram/10">
+              <InstagramIcon className="h-7 w-7 text-instagram" />
+            </div>
+            <div className="flex-1">
+              <h3 className="text-lg font-semibold">Connect Your Instagram Account</h3>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Link your Instagram account to start tracking followers, engagement, hashtag performance, and more.
+              </p>
+            </div>
+            <Button variant="instagram" className="flex-shrink-0">
+              <Link className="mr-2 h-4 w-4" />
+              Connect Instagram
+            </Button>
+          </CardContent>
+        </Card>
+      )}
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {instagramMetrics.map((metric, i) => (

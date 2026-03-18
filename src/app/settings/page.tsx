@@ -40,6 +40,7 @@ function Toggle({
 }
 
 export default function SettingsPage() {
+  const [igConnected, setIgConnected] = useState(false);
   const [emailNotifs, setEmailNotifs] = useState(true);
   const [pushNotifs, setPushNotifs] = useState(true);
   const [weeklyReport, setWeeklyReport] = useState(true);
@@ -78,13 +79,25 @@ export default function SettingsPage() {
               </div>
               <div>
                 <p className="font-medium">Instagram</p>
-                <p className="text-sm text-muted-foreground">@youraccount</p>
+                <p className="text-sm text-muted-foreground">
+                  {igConnected ? "@youraccount" : "Not connected"}
+                </p>
               </div>
             </div>
-            <Badge variant="success" className="flex items-center gap-1">
-              <Check className="h-3 w-3" />
-              Connected
-            </Badge>
+            {igConnected ? (
+              <Badge variant="success" className="flex items-center gap-1">
+                <Check className="h-3 w-3" />
+                Connected
+              </Badge>
+            ) : (
+              <Button
+                variant="instagram"
+                size="sm"
+                onClick={() => setIgConnected(true)}
+              >
+                Connect
+              </Button>
+            )}
           </div>
 
           <div className="flex items-center justify-between rounded-lg border border-border p-4">
